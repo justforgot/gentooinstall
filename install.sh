@@ -81,26 +81,27 @@ EOF
 echo "Copying DNS info"
 cp --dereference /etc/resolv.conf /mnt/gentoo/etc/
 
+echo "Setting CPU flags"
+emerge -1 app-portage/cpuid2cpuflags
+echo "*/* $(cpuid2cpuflags)" > /mnt/gentoo/etc/portage/package.use/00cpu-flags
+
+echo "Configuring Locales"
+echo "en_US.UTF-8 UTF-8" >> /mnt/gentoo/etc/locale.gen
+
+echo "Setting dracut local flag for installkernel"
+echo "sys-kernel/installkernel dracut" >> /mnt/gentoo/etc/portage/package.use/installkernel
+
 echo "Entering chroot"
 arch-chroot /mnt/gentoo << 'EOF'
 
 echo "Configuring locales"
-echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen
 locale-gen
 eselect locale set 4
 env-update && source /etc/profile
 
-echo "Setting dracut local flag for installkernel"
-echo "sys-kernel/installkernel dracut" >> /etc/portage/package.use/installkernel
-
 echo "Setting up portage"
 emerge-webrsync
 emerge --sync --quiet
-
-
-echo "Setting CPU flags"
-emerge -1 app-portage/cpuid2cpuflags
-echo "*/* $(cpuid2cpuflags)" > /etc/portage/package.use/00cpu-flags
 
 echo "Installing Grub, Kernel, and Firmware"
 emerge sys-kernel/gentoo-kernel
@@ -109,9 +110,6 @@ emerge sys-kernel/linux-firmware
 echo "Installing networkmanager and adding it to default runlevel"
 emerge networkmanager
 rc-update add NetworkManager default
-
-echo "Installing genfstab"
-emerge -1 sys-fs/genfstab
 
 echo "Setting up dbus"
 dbus-uuidgen --ensure=/etc/machine-id
