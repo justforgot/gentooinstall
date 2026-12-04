@@ -9,7 +9,7 @@ Gentoo installation media, 2 Partitions Mounted to /mnt/gentoo and /mnt/gentoo/e
 
 Target root partition must be at least 32GB to comfortably install, and the efi partition must be at least 256MB.
 
-This script theoretically works on any linux distro with chronyd, wget, tar, arch-chroot, and the bash shell installed. 
+This script theoretically works on any linux distro with chronyd, wget, tar, arch-chroot, genfstab, and the bash shell installed. 
 
 This script uses grub and installs the dist-kernel by default. 
 
