@@ -18,8 +18,6 @@ set -eE
 die() { printf "\nERROR: %s\n" "$*" >&2; exit 1; }
 trap 'rc=$?; printf "\nERROR: command failed at line %s (exit code %s)\n" "$LINENO" "$rc" >&2' ERR
 
-
-
 echo "STARTING"
 
 echo "Syncing time using chronyd"
