@@ -1,6 +1,6 @@
 # gentooinstall
 
-You can find the official wiki [here](https://justforgot.net/wiki/GentooInstall-guide.html)
+You can find the official wiki [here](https://justforgot.net/wiki/GentooInstall-guide.html).
 
 THIS SCRIPT INSTALLS GENTOO TO ANY PARTITION MOUNTED ON /mnt/gentoo AND /mnt/gentoo/efi THESE MUST BE FORMATTED.
 
