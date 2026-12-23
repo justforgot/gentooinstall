@@ -1,5 +1,7 @@
 # gentooinstall
 
+You can find the official wiki [here](https://justforgot.net/wiki/GentooInstall-guide.html)
+
 THIS SCRIPT INSTALLS GENTOO TO ANY PARTITION MOUNTED ON /mnt/gentoo AND /mnt/gentoo/efi THESE MUST BE FORMATTED.
 
 Run this script while logged in as the root user, this can be done by running the command "sudo -i" on all gentoo installation media.
