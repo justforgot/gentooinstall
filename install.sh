@@ -23,7 +23,7 @@ chronyd -q
 echo "Entering mounted root partition"
 cd /mnt/gentoo
 echo "Downloading stage file with wget"
-wget https://distfiles.gentoo.org/releases/amd64/autobuilds/20261220T170102Z/stage3-amd64-openrc-20261220T170102Z.tar.xz
+wget https://distfiles.gentoo.org/releases/amd64/autobuilds/20261220T170102Z/stage3-amd64-desktop-openrc-20261220T170102Z.tar.xz
 
 echo "Extracting the stage file to /mnt/gentoo"
 tar xpvf stage3-*.tar.xz --xattrs-include='*.*' --numeric-owner -C /mnt/gentoo 
